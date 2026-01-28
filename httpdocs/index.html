@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work In Progress</title>
+    <style>
+        /* --- Color / Typography tokens (softer, less neon) --- */
+        :root {
+            --bg-color: #0b1220;
+            --card-bg: rgba(255,255,255,0.03);
+            --accent: #60a5fa;       /* softer blue */
+            --muted: #94a3b8;
+            --text: #dbe7ff;
+            --glass: rgba(255,255,255,0.04);
+            --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+
+        /* --- Reset & layout --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { height: 100%; }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(1200px 600px at 10% 10%, rgba(96,165,250,0.06), transparent),
+                        linear-gradient(180deg, var(--bg-color), #071021 60%);
+            color: var(--text);
+            font-family: var(--font);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            padding: 2rem;
+        }
+
+        /* --- Subtle textured background (less grid, more soft pattern) --- */
+        .subtle-pattern {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px),
+                linear-gradient(180deg, rgba(255,255,255,0.01) 1px, transparent 1px);
+            background-size: 40px 40px, 40px 40px;
+            opacity: 0.5;
+            pointer-events: none;
+            filter: blur(0.6px) contrast(0.95);
+            z-index: 0;
+        }
+
+        /* --- Card --- */
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 480px;
+            max-width: 96%;
+            padding: 2.25rem;
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 14px;
+            box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+            text-align: center;
+            backdrop-filter: blur(6px);
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            text-transform: none;
+            color: var(--text);
+        }
+
+        p {
+            color: var(--muted);
+            margin-bottom: 1.6rem;
+            line-height: 1.45;
+            font-size: 0.98rem;
+        }
+
+        /* --- Gentle loader: concentric rings, calmer animation --- */
+        .loader {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 1.5rem;
+            position: relative;
+            display: grid;
+            place-items: center;
+        }
+
+        .ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            box-sizing: border-box;
+            border-top-color: var(--accent);
+            opacity: 0.9;
+            animation: spin-slow 2.6s linear infinite;
+            filter: drop-shadow(0 4px 10px rgba(96,165,250,0.06));
+        }
+
+        .ring.small {
+            width: 44px;
+            height: 44px;
+            border-width: 2px;
+            border-top-color: rgba(96,165,250,0.85);
+            animation-duration: 1.8s;
+            opacity: 0.95;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 6px 18px rgba(96,165,250,0.18);
+            transform: translateY(-34px);
+            animation: dot-orbit 2.6s linear infinite;
+            opacity: 0.95;
+        }
+
+        @keyframes spin-slow {
+            to { transform: rotate(360deg); }
+        }
+        @keyframes dot-orbit {
+            0% { transform: rotate(0deg) translateY(-34px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateY(-34px) rotate(-360deg); }
+        }
+
+        /* --- Progress bar: softer, linear movement (infinite but subtle) --- */
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: var(--glass);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 8px;
+            position: relative;
+        }
+
+        .progress-bar {
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(96,165,250,0.95), rgba(96,165,250,0.6));
+            border-radius: 999px;
+            box-shadow: 0 6px 16px rgba(96,165,250,0.08), inset 0 -2px 6px rgba(255,255,255,0.03);
+            position: absolute;
+            left: -40%;
+            animation: slide 2.8s cubic-bezier(.22,.9,.32,1) infinite;
+        }
+
+        @keyframes slide {
+            0% { left: -40%; width: 30%; }
+            50% { left: 35%; width: 48%; }
+            100% { left: 110%; width: 30%; }
+        }
+
+        /* --- Decorative corner accents (subtle) --- */
+        .container::before, .container::after {
+            content: "";
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border: 1px solid rgba(96,165,250,0.12);
+            border-radius: 4px;
+            pointer-events: none;
+        }
+        .container::before { top: 12px; left: 12px; }
+        .container::after  { bottom: 12px; right: 12px; }
+
+        /* --- Responsive tweaks --- */
+        @media (max-width: 520px) {
+            .container { padding: 1.4rem; }
+            h1 { font-size: 1.4rem; }
+            .loader { width: 60px; height: 60px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="subtle-pattern" aria-hidden="true"></div>
+
+    <div class="container" role="status" aria-live="polite">
+        <div class="loader" aria-hidden="true">
+            <div class="ring"></div>
+            <div class="ring small"></div>
+            <div class="dot"></div>
+        </div>
+
+        <h1>Work in progress</h1>
+        <p>Binnenkort komt hier een nieuwe website.</p>
+
+        <div class="progress-container" aria-hidden="true">
+            <div class="progress-bar"></div>
+        </div>
+    </div>
+
+</body>
+</html>
